@@ -121,7 +121,7 @@ Forma de Pagamento: ${formaPagamento}
     console.log(mensagemFinal);
 
   
-    const seuNumero = "558594519240"; // Coloque o DDI (55) + DDD + Número
+    const seuNumero = "5585988291510"; // Coloque o DDI (55) + DDD + Número
     const urlWhatsApp = `https://wa.me/${seuNumero}?text=${encodeURIComponent(mensagemFinal)}`;
      window.open(urlWhatsApp, '_blank'); 
 
