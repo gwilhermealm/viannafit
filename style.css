@@ -536,3 +536,95 @@ span{
 
     
 }
+
+
+/* =========================
+   ALTERNADOR DE TAMANHO DOS CARDS (mobile)
+   "grande" = layout original, sem regras extras
+========================= */
+.tamanho-cards { display: none; }
+
+@media (max-width: 768px) {
+  .tamanho-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 11px;
+  }
+  .tamanho-cards select {
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--cor-primaria);
+    background-color: var(--cor-branca-font);
+    border: 1px solid var(--cor-primaria);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* ---- médio e pequeno: cards lado a lado ---- */
+  body.cards-medio .cards-Produtos,
+  body.cards-pequeno .cards-Produtos {
+    --gap: 10px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    align-content: flex-start;
+    justify-content: flex-start;
+    gap: var(--gap);
+    padding: 20px 10px 0;
+  }
+  body.cards-pequeno .cards-Produtos { --gap: 6px; }
+
+  body.cards-medio .card-produto,
+  body.cards-pequeno .card-produto {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+    min-width: 0;
+  }
+  body.cards-medio .card-produto   { width: calc((100% - var(--gap)) / 2); }      /* 2 por linha */
+  body.cards-pequeno .card-produto { width: calc((100% - 2 * var(--gap)) / 3); }  /* 3 por linha */
+
+  body.cards-medio .info-card,
+  body.cards-pequeno .info-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+  }
+  /* mantém o botão alinhado no fim do card */
+  body.cards-medio .btn-adc-carrinho,
+  body.cards-pequeno .btn-adc-carrinho { margin-top: auto; }
+
+  body.cards-medio .opcao,
+  body.cards-pequeno .opcao,
+  body.cards-medio .opicao-cores,
+  body.cards-pequeno .opicao-cores { flex-wrap: wrap; }
+
+  /* ---- médio ---- */
+  body.cards-medio .img-card  { height: 180px; }
+  body.cards-medio .info-card { padding: 10px; font-size: 11px; }
+  body.cards-medio .info-card :is(h2, h3, h4) { font-size: 12px; }
+  body.cards-medio .info-card p     { font-size: 11px; }
+  body.cards-medio .info-card .preco { font-size: 18px; }
+  body.cards-medio .opcao { gap: 6px; }
+  body.cards-medio .opcao label { width: 28px; height: 28px; font-size: 10px; }
+  body.cards-medio .opicao-cores { gap: 10px; padding: 4px; }
+  body.cards-medio .opicao-cores label { width: 20px; height: 20px; }
+  body.cards-medio .btn-adc-carrinho { padding: 10px 4px; font-size: 11px; }
+
+  /* ---- pequeno ---- */
+  body.cards-pequeno .card-produto { border-radius: 10px; }
+  body.cards-pequeno .img-card  { height: 120px; }
+  body.cards-pequeno .info-card { padding: 6px; font-size: 8px; }
+  body.cards-pequeno .info-card :is(h2, h3, h4) { font-size: 9px; }
+  body.cards-pequeno .info-card p     { font-size: 8px; }
+  body.cards-pequeno .info-card .preco { font-size: 12px; }
+  body.cards-pequeno .opcao { gap: 4px; }
+  body.cards-pequeno .opcao label { width: 22px; height: 22px; font-size: 8px; border-radius: 5px; }
+  body.cards-pequeno .opicao-cores { gap: 8px; padding: 4px 3px; }
+  body.cards-pequeno .opicao-cores label { width: 15px; height: 15px; }
+  body.cards-pequeno .btn-adc-carrinho { padding: 7px 2px; margin-bottom: 0; font-size: 8px; border-radius: 6px; }
+}

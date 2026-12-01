@@ -67,6 +67,16 @@
         <span onclick="mostrarsecao('container-nike')" style="padding: 5px 30px; letter-spacing: 5px ; ">NIKE</span>
         <span onclick="mostrarsecao('container-adidas')">ADIDAS</span>
     </nav>
+
+    <!-- alternador de tamanho dos cards (aparece só no mobile) -->
+    <div class="tamanho-cards">
+        <label for="tamanho-cards">Tamanho:</label>
+        <select id="tamanho-cards">
+            <option value="pequeno">Pequeno</option>
+            <option value="medio">Médio</option>
+            <option value="grande" selected>Grande</option>
+        </select>
+    </div>
 <section class="section-nike cards-Produtos" id="container-nike">
   
     
@@ -107,5 +117,6 @@
  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
    
    <script src="js/script.js"></script>
+   <script src="js/tamanho-cards.js"></script>
 </body>
 </html>
